@@ -1,0 +1,65 @@
+{
+  "mcpServers": {
+    "confluence-only": {
+      "command": "node",
+      "args": ["/Users/chao/Documents/workspace/confluencemcplocal/dist/index.js"],
+      "env": {
+        "CONFLUENCE_BASE_URL": "https://your-domain.atlassian.net",
+        "CONFLUENCE_USERNAME": "your-email@example.com",
+        "CONFLUENCE_API_TOKEN": "your-confluence-api-token"
+      }
+    },
+    "splunk-only": {
+      "command": "node", 
+      "args": ["/Users/chao/Documents/workspace/confluencemcplocal/dist/splunk-server.js"],
+      "env": {
+        "SPLUNK_BASE_URL": "https://your-splunk-instance.com:8089",
+        "SPLUNK_USERNAME": "your-splunk-username",
+        "SPLUNK_PASSWORD": "your-splunk-password",
+        "SPLUNK_DEFAULT_INDEX": "main"
+      }
+    },
+    "ford-splunk": {
+      "command": "node",
+      "args": ["/Users/chao/Documents/workspace/confluencemcplocal/dist/ford-splunk-server.js"],
+      "env": {
+        "SPLUNK_BASE_URL": "https://ford-splunk-instance.ford.com:8089",
+        "SPLUNK_AUTH_METHOD": "token",
+        "SPLUNK_API_TOKEN": "your-ford-splunk-api-token",
+        "SPLUNK_DEFAULT_INDEX": "main",
+        "SPLUNK_IGNORE_SSL": "false"
+      }
+    },
+    "confluence-splunk-combined": {
+      "command": "node",
+      "args": ["/Users/chao/Documents/workspace/confluencemcplocal/dist/combined-server.js"],
+      "env": {
+        "CONFLUENCE_BASE_URL": "https://your-domain.atlassian.net",
+        "CONFLUENCE_USERNAME": "your-email@example.com", 
+        "CONFLUENCE_API_TOKEN": "your-confluence-api-token",
+        "SPLUNK_BASE_URL": "https://your-splunk-instance.com:8089",
+        "SPLUNK_USERNAME": "your-splunk-username",
+        "SPLUNK_PASSWORD": "your-splunk-password",
+        "SPLUNK_DEFAULT_INDEX": "main"
+      }
+    },
+    "confluence-ford-splunk-combined": {
+      "command": "node",
+      "args": ["/Users/chao/Documents/workspace/confluencemcplocal/dist/combined-server.js"],
+      "env": {
+        "CONFLUENCE_BASE_URL": "https://your-domain.atlassian.net",
+        "CONFLUENCE_USERNAME": "your-email@example.com", 
+        "CONFLUENCE_API_TOKEN": "your-confluence-api-token",
+        "SPLUNK_BASE_URL": "https://ford-splunk-instance.ford.com:8089",
+        "SPLUNK_AUTH_METHOD": "token",
+        "SPLUNK_API_TOKEN": "your-ford-splunk-api-token",
+        "SPLUNK_DEFAULT_INDEX": "main"
+      }
+    },
+    "splunk-page-extractor": {
+      "command": "node",
+      "args": ["/Users/chao/Documents/workspace/confluencemcplocal/dist/splunk-page-extractor.js"],
+      "env": {}
+    }
+  }
+}

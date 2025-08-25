@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&#x1f916; GitHub Copilot &#x4e0e; Confluence MCP Server &#x4ea4;&#x4e92;&#x6307;&#x5357;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="-github-copilot-与-confluence-mcp-server-交互指南">🤖 GitHub Copilot 与 Confluence MCP Server 交互指南</h1>
+<h2 id="-快速开始">📋 快速开始</h2>
+<h3 id="1-重启-vs-code">1. 重启 VS Code</h3>
+<p>确保 VS Code 重启后 MCP server 被正确加载：</p>
+<pre><code class="language-bash"><span class="hljs-comment"># 检查 MCP 配置是否正确</span>
+<span class="hljs-built_in">cat</span> .vscode/mcp.json
+</code></pre>
+<h3 id="2-验证连接">2. 验证连接</h3>
+<p>在 GitHub Copilot Chat 中输入：</p>
+<pre><code>@mcp 测试连接
+</code></pre>
+<h2 id="-基础语法">🔧 基础语法</h2>
+<h3 id="通用格式">通用格式</h3>
+<pre><code>@mcp [操作] [参数]
+</code></pre>
+<h3 id="可用操作">可用操作</h3>
+<ul>
+<li><code>list</code> - 列出空间或页面</li>
+<li><code>search</code> - 搜索内容</li>
+<li><code>get</code> - 获取页面详情</li>
+<li><code>create</code> - 创建新页面</li>
+<li><code>update</code> - 更新页面</li>
+<li><code>delete</code> - 删除页面</li>
+</ul>
+<h2 id="-详细使用示例">📚 详细使用示例</h2>
+<h3 id="1-列出-confluence-空间">1. 列出 Confluence 空间</h3>
+<pre><code># 列出所有空间
+@mcp list spaces
+
+# 列出前10个空间
+@mcp list spaces limit:10
+
+# 列出特定类型的空间
+@mcp list spaces type:global
+</code></pre>
+<p><strong>示例输出预期</strong>:</p>
+<pre><code>找到 50 个 Confluence 空间：
+✅ DA - Accounts &amp; Identity
+✅ AeroTools - Aerodynamics Tools  
+✅ AC1 - Agile Coaching (Cloud)
+✅ AiTriz - AiTriz
+...
+</code></pre>
+<h3 id="2-搜索页面内容">2. 搜索页面内容</h3>
+<pre><code># 搜索包含特定关键词的页面
+@mcp search &quot;Authorization&quot;
+
+# 在特定空间中搜索
+@mcp search &quot;API&quot; in space:CDL
+
+# 搜索标题包含关键词的页面
+@mcp search title:&quot;1.3.1 Authorization&quot;
+
+# 使用CQL查询
+@mcp search cql:&quot;space = CDL and title ~ 'auth*'&quot;
+</code></pre>
+<h3 id="3-获取页面详情">3. 获取页面详情</h3>
+<pre><code># 通过页面ID获取
+@mcp get page:607043116
+
+# 通过空间和标题获取
+@mcp get space:CDL title:&quot;1.3.1 Authorization&quot;
+
+# 获取页面内容和版本信息
+@mcp get page:607043116 expand:body,version
+</code></pre>
+<h3 id="4-获取空间信息">4. 获取空间信息</h3>
+<pre><code># 获取空间详情
+@mcp get space:CDL
+
+# 获取空间的主页
+@mcp get space:CDL homepage
+</code></pre>
+<h3 id="5-创建新页面">5. 创建新页面</h3>
+<pre><code># 在指定空间创建页面
+@mcp create page in space:CDL title:&quot;新功能文档&quot; content:&quot;这是新功能的详细说明&quot;
+
+# 创建子页面
+@mcp create page under:607043116 title:&quot;子页面标题&quot; content:&quot;子页面内容&quot;
+
+# 使用Confluence存储格式创建
+@mcp create page in space:CDL title:&quot;格式化页面&quot; content:&quot;&lt;p&gt;HTML格式内容&lt;/p&gt;&quot;
+</code></pre>
+<h3 id="6-更新页面">6. 更新页面</h3>
+<pre><code># 更新页面内容
+@mcp update page:607043116 content:&quot;更新后的内容&quot;
+
+# 更新页面标题和内容
+@mcp update page:607043116 title:&quot;新标题&quot; content:&quot;新内容&quot;
+
+# 追加内容到页面
+@mcp update page:607043116 append:&quot;追加的内容&quot;
+</code></pre>
+<h3 id="7-删除页面">7. 删除页面</h3>
+<pre><code># 删除指定页面
+@mcp delete page:607043116
+
+# 确认删除（安全删除）
+@mcp delete page:607043116 confirm:yes
+</code></pre>
+<h2 id="-实际场景示例">🎯 实际场景示例</h2>
+<h3 id="场景1查找授权相关文档">场景1：查找授权相关文档</h3>
+<pre><code>用户: @mcp search &quot;authorization&quot; in space:CDL
+Copilot: 在 Chinese Dev Lab 空间中找到 3 个关于授权的页面：
+1. 1.3.1 Authorization - 用户授权流程详细说明
+2. 1.3 Auth/De-auth - 授权和去授权流程
+3. Authorization Overview - 授权概览文档
+</code></pre>
+<h3 id="场景2获取特定技术文档">场景2：获取特定技术文档</h3>
+<pre><code>用户: @mcp get page:607043116 并解释主要内容
+Copilot: 这是Ford车联网系统的用户授权流程文档。主要包含：
+- 首次用户激活流程
+- 设备授权步骤  
+- 错误代码说明
+- API接口详情
+[详细内容分析...]
+</code></pre>
+<h3 id="场景3创建新的技术文档">场景3：创建新的技术文档</h3>
+<pre><code>用户: @mcp create page in space:CDL title:&quot;API集成指南&quot; content:&quot;&lt;h2&gt;概述&lt;/h2&gt;&lt;p&gt;本文档描述如何集成我们的API...&lt;/p&gt;&quot;
+Copilot: ✅ 已在 Chinese Dev Lab 空间成功创建页面 &quot;API集成指南&quot;
+页面ID: 607043200
+页面链接: https://ford.atlassian.net/wiki/spaces/CDL/pages/607043200
+</code></pre>
+<h3 id="场景4批量查询空间信息">场景4：批量查询空间信息</h3>
+<pre><code>用户: @mcp list spaces 然后告诉我哪些是跟AI相关的
+Copilot: 找到以下AI相关的Confluence空间：
+🤖 AiTriz - AI创新和TRIZ方法论
+🔬 Analytics Enablement COE - 数据分析中心
+📊 AV Business Analytics - 自动驾驶业务分析
+</code></pre>
+<h2 id="-高级查询技巧">🔍 高级查询技巧</h2>
+<h3 id="cql-confluence-query-language-示例">CQL (Confluence Query Language) 示例</h3>
+<pre><code># 查找最近更新的页面
+@mcp search cql:&quot;lastModified &gt;= '2025-01-01'&quot;
+
+# 查找特定作者的页面
+@mcp search cql:&quot;creator = 'cliang20@ford.com'&quot;
+
+# 查找包含附件的页面
+@mcp search cql:&quot;hasAttachments = true&quot;
+
+# 组合查询
+@mcp search cql:&quot;space = CDL and title ~ 'API*' and lastModified &gt;= '2025-01-01'&quot;
+</code></pre>
+<h3 id="参数组合使用">参数组合使用</h3>
+<pre><code># 获取页面完整信息
+@mcp get page:607043116 expand:body.storage,version,space,ancestors
+
+# 限制搜索结果数量
+@mcp search &quot;Ford&quot; limit:5 start:0
+
+# 搜索特定空间类型
+@mcp list spaces type:personal limit:10
+</code></pre>
+<h2 id="-错误处理">🚨 错误处理</h2>
+<h3 id="常见错误及解决方案">常见错误及解决方案</h3>
+<p><strong>错误1: 页面未找到</strong></p>
+<pre><code>用户: @mcp get page:999999
+Copilot: ❌ 错误：页面 999999 不存在
+建议：检查页面ID是否正确，或使用搜索功能找到正确的页面
+</code></pre>
+<p><strong>错误2: 空间不存在</strong></p>
+<pre><code>用户: @mcp search &quot;test&quot; in space:INVALID
+Copilot: ❌ 错误：空间 INVALID 不存在
+建议：使用 @mcp list spaces 查看可用空间
+</code></pre>
+<p><strong>错误3: 权限不足</strong></p>
+<pre><code>用户: @mcp delete page:607043116
+Copilot: ❌ 错误：没有权限删除此页面
+建议：联系页面所有者或管理员获取权限
+</code></pre>
+<h2 id="-最佳实践">💡 最佳实践</h2>
+<h3 id="1-搜索建议">1. 搜索建议</h3>
+<ul>
+<li>使用具体的关键词而不是泛泛的词语</li>
+<li>结合空间过滤提高搜索精确度</li>
+<li>使用引号搜索精确短语</li>
+</ul>
+<h3 id="2-页面管理">2. 页面管理</h3>
+<ul>
+<li>创建页面前先搜索是否已存在类似内容</li>
+<li>更新页面时提供清晰的版本说明</li>
+<li>删除页面前确保已备份重要内容</li>
+</ul>
+<h3 id="3-批量操作">3. 批量操作</h3>
+<ul>
+<li>使用limit参数避免一次获取过多数据</li>
+<li>分批处理大量页面操作</li>
+<li>使用start参数进行分页查询</li>
+</ul>
+<h2 id="-帮助与支持">📞 帮助与支持</h2>
+<h3 id="获取帮助">获取帮助</h3>
+<pre><code># 查看可用命令
+@mcp help
+
+# 查看特定命令帮助
+@mcp help search
+
+# 检查MCP服务器状态
+@mcp status
+</code></pre>
+<h3 id="常用快捷命令">常用快捷命令</h3>
+<pre><code>@mcp spaces          # 快速列出空间
+@mcp recent          # 最近更新的页面
+@mcp my-pages        # 我创建的页面
+@mcp bookmarks       # 我收藏的页面
+</code></pre>
+<h2 id="-相关链接">🔗 相关链接</h2>
+<ul>
+<li><a href="https://developer.atlassian.com/cloud/confluence/rest/v1/">Confluence REST API 文档</a></li>
+<li><a href="https://developer.atlassian.com/server/confluence/advanced-searching-using-cql/">CQL (Confluence Query Language) 指南</a></li>
+<li><a href="https://modelcontextprotocol.io/">MCP 协议文档</a></li>
+</ul>
+<hr>
+<p><em>最后更新: 2025年8月25日</em>
+<em>如有问题，请联系: <a href="mailto:cliang20@ford.com">cliang20@ford.com</a></em></p>
+
+            
+            
+        </body>
+        </html>

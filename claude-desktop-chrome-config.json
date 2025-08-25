@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "chrome-automation": {
+      "command": "/Users/chao/Documents/workspace/confluencemcplocal/dist/chrome-automation-server.js",
+      "args": [],
+      "env": {}
+    },
+    "splunk-page-extractor": {
+      "command": "/Users/chao/Documents/workspace/confluencemcplocal/dist/splunk-page-extractor.js",
+      "args": [],
+      "env": {}
+    },
+    "confluence": {
+      "command": "/Users/chao/Documents/workspace/confluencemcplocal/dist/index.js",
+      "args": [],
+      "env": {
+        "CONFLUENCE_BASE_URL": "your-confluence-url",
+        "CONFLUENCE_USERNAME": "your-username", 
+        "CONFLUENCE_API_TOKEN": "your-api-token"
+      }
+    }
+  }
+}

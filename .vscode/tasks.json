@@ -1,0 +1,139 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Confluence MCP Server",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"group": "build",
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "Watch Confluence MCP Server",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"group": "build",
+			"isBackground": true,
+			"problemMatcher": [
+				"$tsc-watch"
+			]
+		},
+		{
+			"label": "Start Confluence MCP Server",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"start"
+			],
+			"group": "build",
+			"dependsOn": "Build Confluence MCP Server",
+			"problemMatcher": []
+		},
+		{
+			"label": "Quick Test MCP Server",
+			"type": "shell",
+			"command": "./quick-test.sh",
+			"group": "test",
+			"dependsOn": "Build Confluence MCP Server",
+			"problemMatcher": []
+		},
+		{
+			"label": "Interactive Test MCP Server",
+			"type": "shell",
+			"command": "./interactive-test.sh",
+			"group": "test",
+			"dependsOn": "Build Confluence MCP Server",
+			"problemMatcher": [],
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": true,
+				"panel": "new"
+			}
+		},
+		{
+			"label": "Start Splunk MCP Server",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"start:splunk"
+			],
+			"group": "build",
+			"dependsOn": "Build Confluence MCP Server",
+			"problemMatcher": []
+		},
+		{
+			"label": "Start Combined MCP Server",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"start:combined"
+			],
+			"group": "build",
+			"dependsOn": "Build Confluence MCP Server",
+			"problemMatcher": []
+		},
+		{
+			"label": "Interactive Test Splunk MCP Server",
+			"type": "shell",
+			"command": "./splunk-interactive-test.sh",
+			"group": "test",
+			"dependsOn": "Build Confluence MCP Server",
+			"problemMatcher": [],
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": true,
+				"panel": "new"
+			}
+		},
+		{
+			"label": "Run Splunk Demo",
+			"type": "shell",
+			"command": "./splunk-demo.sh",
+			"group": "test",
+			"dependsOn": "Build Confluence MCP Server",
+			"problemMatcher": [],
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": true,
+				"panel": "new"
+			}
+		},
+		{
+			"label": "Quick Test Splunk Connection",
+			"type": "shell",
+			"command": "./splunk-quick-test.sh",
+			"group": "test",
+			"dependsOn": "Build Confluence MCP Server",
+			"problemMatcher": []
+		},
+		{
+			"label": "Integration Test All Services",
+			"type": "shell",
+			"command": "./integration-test.sh",
+			"group": "test",
+			"dependsOn": "Build Confluence MCP Server",
+			"problemMatcher": [],
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": true,
+				"panel": "new"
+			}
+		}
+	]
+}

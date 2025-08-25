@@ -1,0 +1,55 @@
+{
+  "name": "confluencemcp",
+  "version": "1.0.0",
+  "description": "MCP server for Confluence integration allowing page management and search capabilities",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "confluence-mcp-server": "dist/index.js",
+    "splunk-mcp-server": "dist/splunk-server.js",
+    "ford-splunk-mcp-server": "dist/ford-splunk-server.js",
+    "combined-mcp-server": "dist/combined-server.js",
+    "splunk-page-extractor": "dist/splunk-page-extractor.js",
+    "chrome-automation-mcp-server": "dist/chrome-automation-server.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "start:confluence": "node dist/index.js",
+    "start:splunk": "node dist/splunk-server.js",
+    "start:ford-splunk": "node dist/ford-splunk-server.js",
+    "start:combined": "node dist/combined-server.js",
+    "start:page-extractor": "node dist/splunk-page-extractor.js",
+    "start:chrome-automation": "node dist/chrome-automation-server.js",
+    "dev": "tsc --watch",
+    "web": "node dist/web-server.js",
+    "build-web": "tsc && npm run web",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "confluence",
+    "mcp",
+    "model-context-protocol",
+    "atlassian"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^24.3.0",
+    "@types/puppeteer": "^7.0.4",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.4",
+    "@types/cheerio": "^1.0.0",
+    "axios": "^1.11.0",
+    "cheerio": "^1.1.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "puppeteer": "^24.17.0",
+    "zod": "^3.25.76"
+  }
+}
